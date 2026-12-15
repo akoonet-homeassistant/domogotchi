@@ -1,5 +1,5 @@
 /* Domogotchi card — carte Lovelace de la créature-maison (FR / EN). */
-const DOMOGOTCHI_VERSION = "2026.11.8";
+const DOMOGOTCHI_VERSION = "2026.12.1";
 
 const W = 32;
 const H = 24;
@@ -87,6 +87,11 @@ class Grid {
     y = Math.round(y);
     if (x >= 0 && x < W && y >= 0 && y < H) this.cells[y * W + x] = 1;
   }
+  unset(x, y) {
+    x = Math.round(x);
+    y = Math.round(y);
+    if (x >= 0 && x < W && y >= 0 && y < H) this.cells[y * W + x] = 0;
+  }
   get(x, y) {
     if (x < 0 || x >= W || y < 0 || y >= H) return 0;
     return this.cells[y * W + x];
@@ -153,6 +158,27 @@ function drawGrave(g) {
   g.pattern(23, 17, ["1010", "0101"]);
 }
 
+function drawChristmasHat(g, x0, x1, cx, apex, eave) {
+  // Le toit devient un bonnet de Noël : rempli (rouge), bordure en fourrure (blanche)
+  // le long de l'avant-toit, pointe qui retombe à gauche avec son pompon.
+  for (let y = apex; y < eave; y++) {
+    let l = -1, r = -1;
+    for (let x = 0; x < W; x++) if (g.get(x, y)) { if (l < 0) l = x; r = x; }
+    if (l >= 0) for (let x = l; x <= r; x++) g.set(x, y);
+  }
+  const bx0 = x0 - 2;
+  const bx1 = x1 + 2;
+  for (let y = eave - 1; y <= eave + 1; y++) for (let x = bx0; x <= bx1; x++) g.unset(x, y);
+  g.rect(bx0, eave - 1, bx1, eave + 1);
+  for (let x = bx0 + 2; x < bx1 - 1; x += 3) g.set(x, eave); // texture de fourrure
+  // Pointe qui retombe vers la gauche.
+  for (let x = cx - 3; x <= cx; x++) g.set(x, apex - 1);
+  g.set(cx - 4, apex);
+  g.set(cx - 5, apex + 1);
+  // Pompon creux, bien détaché du toit.
+  g.pattern(cx - 8, apex + 1, ["0110", "1001", "1001", "0110"]);
+}
+
 function drawHouse(g, a, frame) {
   const [bw, bh] = STAGE_SIZE[a.stade] || STAGE_SIZE.cabane;
   const bounce = !a.endormi && !a.malade && frame % 2 === 1 ? -1 : 0;
@@ -176,6 +202,9 @@ function drawHouse(g, a, frame) {
   g.line(x0 - 1, eave, x1 + 1, eave);
   g.line(x0 - 1, eave, cx, apex);
   g.line(x1 + 1, eave, cx + 1, apex);
+
+  // chapeau de Noël : le toit devient un bonnet
+  if (a.chapeau_noel) drawChristmasHat(g, x0, x1, cx, apex, eave);
 
   // neige sur le toit quand il a froid
   if (a.froid) {
@@ -499,13 +528,22 @@ class DomogotchiCard extends HTMLElement {
     if (this._els.msg.textContent !== text) this._els.msg.textContent = text;
   }
 
+  _christmasHat() {
+    // christmas_hat : "auto" (du 1er décembre au 6 janvier), true ou false.
+    const opt = this._config ? this._config.christmas_hat : undefined;
+    if (opt === true || opt === "on") return true;
+    if (opt === false || opt === "off") return false;
+    const d = new Date();
+    return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+  }
+
   _draw() {
     const a = this._attrs;
     if (!a || !this._ctx) return;
     const g = new Grid();
     if (!a.vivant) drawGrave(g);
     else if (a.stade === "oeuf") drawEgg(g, this._frame);
-    else drawHouse(g, a, this._frame);
+    else drawHouse(g, { ...a, chapeau_noel: this._christmasHat() }, this._frame);
     const c = this._ctx;
     c.fillStyle = LCD_BG;
     c.fillRect(0, 0, W * SCALE, H * SCALE);

@@ -65,9 +65,14 @@ L'intégration ajoute elle-même la carte aux ressources Lovelace (*Paramètres 
 type: custom:domogotchi-card
 entity: sensor.domo_humeur
 show_stats: true
+christmas_hat: auto
 ```
 
 `entity` est le capteur **Humeur** de la créature ; `show_stats: false` masque les jauges sous la maison.
+
+`christmas_hat` : du 1er décembre au 6 janvier, le toit de la maison devient un bonnet de Noël (`auto`, par défaut). `true` le garde toute l'année, `false` ne l'affiche jamais. La date est celle de l'appareil qui affiche la carte.
+
+![Bonnet de Noël](docs/screenshots/noel.png)
 
 ![Thème sombre](docs/screenshots/carte-sombre.png)
 
@@ -187,9 +192,12 @@ The integration adds the card to the Lovelace resources itself (*Settings → Da
 type: custom:domogotchi-card
 entity: sensor.domo_mood
 show_stats: true
+christmas_hat: auto
 ```
 
 `entity` is the creature's **Mood** sensor; `show_stats: false` hides the gauges.
+
+`christmas_hat`: from December 1st to January 6th, the house roof turns into a Santa hat (`auto`, default). `true` keeps it all year round, `false` never shows it. The date is taken from the device displaying the card.
 
 ## Entities
 

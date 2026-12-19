@@ -6,7 +6,7 @@
 
 🇫🇷 Français · [🇬🇧 English](#english)
 
-Une créature-maison façon Tamagotchi qui vit dans Home Assistant. Elle a faim, elle s'ennuie, elle grandit… et elle réagit à ta vraie maison : elle s'endort quand les lumières s'éteignent, a froid quand la température baisse, se sent seule quand personne n'est là, stresse quand la consommation s'envole et boude sous la pluie.
+Une créature-maison façon Tamagotchi qui vit dans Home Assistant. Elle a faim, elle s'ennuie, elle grandit… et elle réagit à ta vraie maison : elle s'endort quand les lumières s'éteignent le soir, a froid quand la température baisse, se sent seule quand personne n'est là, stresse quand la consommation s'envole et boude sous la pluie.
 
 ![Carte Domogotchi](docs/screenshots/carte.png)
 
@@ -48,7 +48,7 @@ Copie `custom_components/domogotchi` dans le dossier `config/custom_components/`
 | Champ | Effet sur la créature |
 |---|---|
 | Nom | Nom affiché sur l'écran et nom de l'appareil |
-| Lumières | Elle dort quand toutes ces lumières sont éteintes. Sans lumière choisie : sommeil de 22 h à 7 h |
+| Lumières | La nuit (soleil couché, ou 22 h - 7 h sans l'entité `sun.sun`), elle dort quand toutes ces lumières sont éteintes et se réveille si l'une se rallume ou au lever du soleil. De jour, elle reste éveillée même lumières éteintes. Sans lumière choisie : sommeil de 22 h à 7 h |
 | Capteur de température + plage de confort | Elle a froid ou chaud hors de la plage (18–24 °C par défaut) ; en dessous de 14 °C ou au-dessus de 28 °C, sa santé baisse |
 | Présence | Elle s'ennuie quand personne n'est là (`person`, `device_tracker`, `binary_sensor`, `input_boolean` ou `zone`) |
 | Capteur de puissance + seuil | Elle stresse au-dessus du seuil (3 000 W par défaut, les kW sont convertis) |
@@ -133,7 +133,7 @@ Les vitesses sont des choix de gameplay, pas des mesures : environ trois repas, 
 <a id="english"></a>
 # Domogotchi (English)
 
-A Tamagotchi-style house creature living in Home Assistant. It gets hungry, bored, grows up… and reacts to your real home: it falls asleep when the lights go off, feels cold when the temperature drops, gets lonely when nobody is home, stressed when power consumption soars, and sulks in the rain.
+A Tamagotchi-style house creature living in Home Assistant. It gets hungry, bored, grows up… and reacts to your real home: it falls asleep when the lights go off at night, feels cold when the temperature drops, gets lonely when nobody is home, stressed when power consumption soars, and sulks in the rain.
 
 ![Domogotchi card](docs/screenshots/card-en.png)
 
@@ -175,7 +175,7 @@ Copy `custom_components/domogotchi` into `config/custom_components/` and restart
 | Field | Effect |
 |---|---|
 | Name | Shown on screen and used as device name |
-| Lights | Sleeps when all these lights are off. Without lights: sleeps 22:00–07:00 |
+| Lights | At night (sun set, or 22:00–07:00 without the `sun.sun` entity), it sleeps when all these lights are off and wakes up when one turns back on or at sunrise. During the day it stays awake even with the lights off. Without lights: sleeps 22:00–07:00 |
 | Temperature sensor + comfort range | Cold or hot outside the range (18–24 °C default); below 14 °C or above 28 °C its health drops |
 | Presence | Lonely when nobody is home (`person`, `device_tracker`, `binary_sensor`, `input_boolean` or `zone`) |
 | Power sensor + threshold | Stressed above the threshold (3,000 W default, kW converted) |

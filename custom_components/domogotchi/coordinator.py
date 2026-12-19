@@ -136,6 +136,12 @@ class DomogotchiCoordinator(DataUpdateCoordinator[engine.PetState]):
             return None
         return None if st.state in _INVALID else st.state
 
+    def _sun_down(self) -> bool | None:
+        st = self.hass.states.get("sun.sun")
+        if st is None or st.state not in ("above_horizon", "below_horizon"):
+            return None
+        return st.state == "below_horizon"
+
     def build_context(self, now: datetime) -> engine.Context:
         return engine.Context(
             lights_on=self._lights_on(),
@@ -143,6 +149,7 @@ class DomogotchiCoordinator(DataUpdateCoordinator[engine.PetState]):
             someone_home=self._someone_home(),
             power_w=self._power_w(),
             weather=self._weather(),
+            sun_down=self._sun_down(),
             hour=now.hour,
             comfort_min=float(self._opt(CONF_COMFORT_MIN, DEFAULT_COMFORT_MIN)),
             comfort_max=float(self._opt(CONF_COMFORT_MAX, DEFAULT_COMFORT_MAX)),

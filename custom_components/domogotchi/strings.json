@@ -17,7 +17,7 @@
           "vacuums": "Robot vacuum (cleaning)"
         },
         "data_description": {
-          "lights": "Sleeps when all these lights are off. Without lights, sleeps from 22:00 to 07:00.",
+          "lights": "At night (sun set, or 22:00–07:00 without the sun entity), it sleeps when all these lights are off. During the day it stays awake. Without lights, sleeps from 22:00 to 07:00.",
           "temperature_sensor": "Feels cold or hot outside the comfort range.",
           "presence": "Gets lonely when nobody is home (person, tracker, binary sensor or zone).",
           "power_sensor": "Gets stressed when consumption exceeds the threshold.",
@@ -46,7 +46,7 @@
           "vacuums": "Robot vacuum (cleaning)"
         },
         "data_description": {
-          "lights": "Sleeps when all these lights are off. Without lights, sleeps from 22:00 to 07:00.",
+          "lights": "At night (sun set, or 22:00–07:00 without the sun entity), it sleeps when all these lights are off. During the day it stays awake. Without lights, sleeps from 22:00 to 07:00.",
           "temperature_sensor": "Feels cold or hot outside the comfort range.",
           "presence": "Gets lonely when nobody is home (person, tracker, binary sensor or zone).",
           "power_sensor": "Gets stressed when consumption exceeds the threshold.",

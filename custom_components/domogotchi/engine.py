@@ -76,15 +76,25 @@ class Context:
     someone_home: bool | None = None
     power_w: float | None = None
     weather: str | None = None
+    sun_down: bool | None = None  # soleil couché (sun.sun), None si inconnu
     hour: int = 12
     comfort_min: float = 18.0
     comfort_max: float = 24.0
     power_threshold: float = 3000.0
 
     @property
+    def night(self) -> bool:
+        """Nuit : soleil couché, ou 22 h - 7 h quand le soleil n'est pas connu."""
+        if self.sun_down is not None:
+            return self.sun_down
+        return self.hour >= 22 or self.hour < 7
+
+    @property
     def asleep(self) -> bool:
         if self.lights_on is not None:
-            return not self.lights_on
+            # Les lumières ne comptent que la nuit : de jour, des lumières
+            # éteintes veulent dire qu'il fait clair, pas qu'on est couché.
+            return self.night and not self.lights_on
         return self.hour >= 22 or self.hour < 7
 
     @property

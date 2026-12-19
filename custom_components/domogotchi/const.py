@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "domogotchi"
-VERSION = "2026.12.1"
+VERSION = "2026.12.2"
 
 CONF_NAME = "name"
 CONF_LIGHTS = "lights"
